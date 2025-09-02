@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XP Calculator - MERP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>XP Calculator - MERP</h1>
+        
+        <div class="level-section">
+            <label for="level">Nível do Personagem:</label>
+            <input type="number" id="level" class="level-input" min="1" max="10" value="1">
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Seção</th>
+                    <th>Input</th>
+                    <th>XP</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Hits -->
+                <tr>
+                    <td>HITS</td>
+                    <td><input type="number" id="hits-input" min="0" value="0"></td>
+                    <td id="hits-xp">0</td>
+                    <td><button onclick="addHits()">Add</button></td>
+                </tr>
+                
+                <!-- Criticals -->
+                <tr>
+                    <td>CRITICALS</td>
+                    <td>
+                        <div class="input-group">
+                            <label>Nível do Oponente:</label>
+                            <select id="critical-opponent-level">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="self">SELF</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Tipo de Crítico:</label>
+                            <select id="critical-type">
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td id="criticals-xp">0</td>
+                    <td><button onclick="addCritical()">Add</button></td>
+                </tr>
+                
+                <!-- Kills -->
+                <tr>
+                    <td>KILLS</td>
+                    <td>
+                        <label>Nível do Oponente:</label>
+                        <input type="number" id="kill-level" min="0" max="10" value="0">
+                    </td>
+                    <td id="kills-xp">0</td>
+                    <td><button onclick="addKill()">Add</button></td>
+                </tr>
+                
+                <!-- Maneuvers -->
+                <tr>
+                    <td>MANEUVERS</td>
+                    <td>
+                        <select id="maneuver-difficulty">
+                            <option value="0">Routine (0 XP)</option>
+                            <option value="5">Easy (5 XP)</option>
+                            <option value="10">Light (10 XP)</option>
+                            <option value="50">Medium (50 XP)</option>
+                            <option value="100">Hard (100 XP)</option>
+                            <option value="150">Very Hard (150 XP)</option>
+                            <option value="200">Extremely Hard (200 XP)</option>
+                            <option value="300">Sheer Folly (300 XP)</option>
+                            <option value="500">Absurd (500 XP)</option>
+                        </select>
+                    </td>
+                    <td id="maneuvers-xp">0</td>
+                    <td><button onclick="addManeuver()">Add</button></td>
+                </tr>
+                
+                <!-- Spells -->
+                <tr>
+                    <td>SPELLS</td>
+                    <td>
+                        <label>Nível da Magia:</label>
+                        <input type="number" id="spell-level" min="1" max="10" value="1">
+                    </td>
+                    <td id="spells-xp">0</td>
+                    <td><button onclick="addSpell()">Add</button></td>
+                </tr>
+                
+                <!-- Misc -->
+                <tr>
+                    <td>MISC.</td>
+                    <td><input type="number" id="misc-input" min="0" value="0"></td>
+                    <td id="misc-xp">0</td>
+                    <td><button onclick="addMisc()">Add</button></td>
+                </tr>
+                
+                <!-- Travels -->
+                <tr>
+                    <td>TRAVELS</td>
+                    <td><input type="number" id="travels-input" min="0" value="0"></td>
+                    <td id="travels-xp">0</td>
+                    <td><button onclick="addTravel()">Add</button></td>
+                </tr>
+                
+                <!-- Ideas -->
+                <tr>
+                    <td>IDEAS</td>
+                    <td><input type="number" id="ideas-input" min="0" value="0"></td>
+                    <td id="ideas-xp">0</td>
+                    <td><button onclick="addIdea()">Add</button></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="total-section">
+            TOTAL: <span id="total-xp">0</span> XP
+        </div>
+        
+        <div class="action-buttons">
+            <button class="undo-btn" onclick="undoLast()">Undo</button>
+            <button class="clear-btn" onclick="clearAll()">Clear</button>
+        </div>
+        
+        <div class="history">
+            <h3>Histórico de Ações</h3>
+            <div id="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
